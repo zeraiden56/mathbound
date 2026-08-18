@@ -1,0 +1,18 @@
+{
+  "title": "Mathbound: Arena das Equações",
+  "slug": "mathbound-arena-das-equacoes",
+  "description": "Crie livremente funções para desenhar trajetórias e acertar infinitos alvos aleatórios em um plano cartesiano.",
+  "mode": "Jogo externo",
+  "engine": "external-iframe",
+  "subject": "matematica",
+  "world": "math",
+  "difficulty": "Intermediário",
+  "audience": "Ensino Fundamental II",
+  "duration": 10,
+  "xp": 100,
+  "coins": 30,
+  "score": 500,
+  "rating": 0,
+  "adapterVersion": "cecil-game-adapter@1",
+  "coverImageUrl": "https://github.com/zeraiden56/mathbound.git/cover.png"
+}

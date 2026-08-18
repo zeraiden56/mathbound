@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111a32">
+  <title>Mathbound — Arena das Equações</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">➶</span><div><strong>MATHBOUND</strong><small>Arena das Equações</small></div></div>
+      <div class="stats" aria-label="Status da partida">
+        <span>FASE <b id="levelValue">1/6</b></span><span>PONTOS <b id="scoreValue">0</b></span><span>FLECHAS <b id="arrowsValue">♥ ♥ ♥</b></span>
+      </div>
+      <button id="soundButton" class="icon-button" type="button" aria-label="Ativar ou desativar som">♪</button>
+    </header>
+
+    <section class="arena-wrap" aria-label="Arena de tiro">
+      <canvas id="gameCanvas" width="1200" height="600"></canvas>
+      <div class="wind"><span>VENTO</span><b id="windValue">→ 0</b></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <div id="startPanel" class="overlay visible">
+        <div class="panel intro-panel">
+          <span class="eyebrow">TREINAMENTO REAL</span>
+          <h1>Desenhe a trajetória.<br><em>Acerte com matemática.</em></h1>
+          <p>Escreva uma função de x. O gráfico se forma enquanto você digita; ajuste a curva até atravessar o alvo e pressione Enter para disparar.</p>
+          <div class="how"><span><b>1</b> Escreva</span><span><b>2</b> Ajuste</span><span><b>3</b> Dispare</span></div>
+          <button id="startButton" class="primary" type="button">COMEÇAR A JORNADA <span>→</span></button>
+          <small>Enter para começar · funciona com teclado e toque</small>
+        </div>
+      </div>
+
+      <div id="endPanel" class="overlay">
+        <div class="panel end-card">
+          <div class="trophy">★</div><span class="eyebrow">MISSÃO CUMPRIDA</span>
+          <h2>Mestre da trajetória!</h2><p id="endSummary"></p>
+          <div class="result-grid"><span><small>PONTOS</small><b id="finalScore">0</b></span><span><small>PRECISÃO</small><b id="finalAccuracy">0%</b></span><span><small>TEMPO</small><b id="finalTime">0:00</b></span></div>
+          <button id="restartButton" class="primary" type="button">JOGAR NOVAMENTE <span>↻</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="control-deck" aria-label="Painel de equação">
+      <div class="mission"><span class="target-icon">◎</span><div><small id="missionLabel">MISSÃO 01</small><strong id="missionText">Acerte o alvo de palha</strong></div></div>
+      <div class="equation-card">
+        <div class="challenge"><small>MISSÃO MATEMÁTICA</small><div id="equationDisplay">Função de <span>1º grau</span></div></div>
+        <label class="answer"><span>SUA FUNÇÃO</span><input id="equationInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="y = x + 1" maxlength="48" aria-describedby="equationStatus"><small id="equationStatus">Digite para visualizar</small></label>
+        <button id="fireButton" class="fire" type="button"><span class="bow">➶</span><span>DISPARAR<small>PRESSIONE ENTER</small></span></button>
+      </div>
+      <div class="progress-row"><span>PROGRESSO DA CAMPANHA</span><div class="progress-track"><i id="progressBar"></i></div><b id="progressValue">0%</b></div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
